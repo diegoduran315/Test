@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Dominó</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1 class="game-title">🎲 Dominó 🎲</h1>
+
+        <!-- Área del oponente (IA) -->
+        <div class="opponent-area">
+            <h2>Oponente (IA)</h2>
+            <div id="opponent-tiles" class="tiles-container opponent-tiles">
+                <!-- Las fichas del oponente se mostrarán aquí (boca abajo) -->
+            </div>
+            <div class="score">
+                <span>Fichas: <span id="opponent-count">0</span></span>
+            </div>
+        </div>
+
+        <!-- Tablero de juego -->
+        <div class="board-container">
+            <div id="game-board" class="game-board">
+                <!-- Las fichas jugadas aparecerán aquí -->
+            </div>
+            <div class="board-info">
+                <div id="turn-indicator" class="turn-indicator">
+                    Tu turno
+                </div>
+                <button id="pass-btn" class="pass-btn" style="display: none;">
+                    Pasar Turno
+                </button>
+            </div>
+        </div>
+
+        <!-- Área del jugador -->
+        <div class="player-area">
+            <h2>Tus Fichas</h2>
+            <div id="player-tiles" class="tiles-container player-tiles">
+                <!-- Las fichas del jugador aparecerán aquí -->
+            </div>
+            <div class="score">
+                <span>Fichas: <span id="player-count">0</span></span>
+            </div>
+        </div>
+
+        <!-- Controles del juego -->
+        <div class="game-controls">
+            <button id="new-game-btn" class="btn btn-primary">
+                Nuevo Juego
+            </button>
+            <button id="rules-btn" class="btn btn-secondary">
+                Reglas
+            </button>
+        </div>
+
+        <!-- Modal de reglas -->
+        <div id="rules-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Reglas del Dominó</h2>
+                <ul>
+                    <li>Cada jugador recibe 7 fichas al inicio del juego.</li>
+                    <li>El jugador con la ficha doble más alta comienza.</li>
+                    <li>En cada turno, debes colocar una ficha que coincida con los extremos del tablero.</li>
+                    <li>Si no puedes jugar, debes pasar tu turno.</li>
+                    <li>Gana el primer jugador que se quede sin fichas.</li>
+                    <li>Si ningún jugador puede mover, gana quien tenga menos puntos en sus fichas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Modal de resultado -->
+        <div id="result-modal" class="modal">
+            <div class="modal-content result-content">
+                <h2 id="result-message">¡Has ganado!</h2>
+                <button id="play-again-btn" class="btn btn-primary">
+                    Jugar de Nuevo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="domino.js"></script>
+</body>
+</html>
